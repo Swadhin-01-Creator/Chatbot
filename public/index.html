@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Groq Chatbot</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #121212;
+      color: white;
+      text-align: center;
+    }
+    #chatbox {
+      width: 60%;
+      margin: auto;
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #444;
+      padding: 10px;
+      background: #1e1e1e;
+    }
+    input {
+      width: 50%;
+      padding: 10px;
+    }
+    button {
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+    .user { color: #00ffcc; }
+    .bot { color: #ffcc00; }
+  </style>
+</head>
+<body>
+
+<h2>Groq AI Chatbot</h2>
+
+<div id="chatbox"></div><br>
+
+<input type="text" id="message" placeholder="Type a message..." />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+  let input = document.getElementById("message");
+  let message = input.value;
+
+  if (!message) return;
+
+  let chatbox = document.getElementById("chatbox");
+
+  chatbox.innerHTML += `<p class="user">You: ${message}</p>`;
+  input.value = "";
+
+  const response = await fetch("http://localhost:3000/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ message: message }),
+  });
+
+  const data = await response.json();
+
+  chatbox.innerHTML += `<p class="bot">Bot: ${data.reply}</p>`;
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+</script>
+
+</body>
+</html>

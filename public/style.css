@@ -1,0 +1,26 @@
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+}
+
+.chat-container {
+  width: 420px;
+  margin: auto;
+  margin-top: 50px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#chat-box {
+  height: 400px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+p {
+  background: #334155;
+  padding: 8px;
+  border-radius: 5px;
+}
